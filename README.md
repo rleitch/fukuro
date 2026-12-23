@@ -99,7 +99,7 @@ $$C_i = 0.50\,M_i + 0.20\,V_i + 0.30\,Mom_i$$
 - Hold the top **25** names by $C_i$.
 - Weight by inverse volatility, using a blend of 60-day and 252-day realized volatility:
 
-$$w_i = E_t \cdot \min\!\left(\frac{1/\sigma_i}{\sum_j 1/\sigma_j},\ 5\%\right)$$
+$$w_i^{raw}=\frac{1/\sigma_i}{\sum_j 1/\sigma_j},\qquad w_i=E_t\cdot\min(w_i^{raw},\,5\%)$$
 
 - Cap each sector at 25% of the equity sleeve. Redistribute any excess pro rata.
 - Hold the residual $1 - \sum_i w_i$ in a T-bill ETF. The portfolio is long-only and unlevered.
